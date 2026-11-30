@@ -23,6 +23,12 @@ While the report server includes foundational security checks—such as mitigati
 
 <br>      
 
+# Architecture
+
+![AI-Powered Report Server Architecture](./images/hb-report-flow.svg)
+
+<br>
+
 # Installation
 
 1. Git clone the housekeeper bee report server to Linux Desktop *(Housekeeper Bee Server Running on Raspberry Pi 5)*
@@ -86,11 +92,12 @@ AI_CONTEXT_WINDOW=4096         # increase to 16384 for 16GB+ RAM
 | `thinking` | `deepseek-r1:14b` | ~10 GB | Complex reasoning |
 | `default` | `llama3.2:3b` | ~4 GB | General use |
 
-> 📦 Remote AI Processor is a separate project. See [repo link coming soon].
+> 📦 Remote AI Processor is a separate project. See [[Remote AI Processor GitHub Repository](https://github.com/Thomas-Leung-852/Remote-AI-Processor.git)].
 
-**Architecture:**
+**Remote AI Processor Architecture:**
 
-![Remote AI Processor Architecture](../src/images/architecture.svg)
+![Remote AI Processor Architecture](./images/architecture.svg)
+![Remote AI Processor control room](./images/AI_processor.png)
 
 > 💡 Getting different results between local and cloud? See the [Optimization Guide](./optimization-guide.md).
 
@@ -190,20 +197,31 @@ external.service.report-service.secret=${print_server_service_secret}
 
 We have provided several reports for your reference. 
 
+#### 1. Main Page - Report listing
 ![Main Screen](./images/Main%20screen.png)
 
+#### 2. Report
 ![](https://static.wixstatic.com/media/0d7edc_a17e7e0d4a98489d92198e7c11d7ec48~mv2.jpg)
 
+#### 2. Styled Report
 ![](https://static.wixstatic.com/media/0d7edc_050a015a5b68446ebaeb06f5c708dfb8~mv2.jpg)
+
+#### 3. Manage existing Report Templates 
+***(Pre-view, view source code, download, rename, edit report template and prompt inversion)***   
 
 ![Report Template Manager](./images/report_template_manager.png)
 
+### 4. Create Report Template - Generates new report templates from natural language user prompts.
 ![AI Template Generator](./images/AI%20Template%20Generator.png)
 
+### 5. Edit Report Template - Modifies existing report templates using natural language user prompts. 
 ![AI Template Editor](./images/AI%20Template%20Editor.png)
 
+### 6. Application setting for configuring iframe sandbox permissions.
 ![Application Setting](./images/App%20Setting.png)
 
+### 7. Prompt Inversion - Reverse-engineers a reusable user prompt directly from existing source code.   
+![Prompt inversion](./images/prompt_inversion.png)
 <br>
 
 
@@ -218,7 +236,7 @@ This illustrates how to utilize the AI engine provided by Ollama Cloud to genera
 Unlocking the Power of Housekeeper Bee's Report Server    
 In this video, we explore how to maximize the potential of Housekeeper Bee's Report Server! While the default AI feature may not meet everyone's needs, did you know that you can customize your reports effortlessly?      
 
-Join us as we walk you through the process of downloading prompts and using sample prompts to tailor your reports to perfection. Whether you're looking for specific data, unique formatting, or specialized content, we’ll demonstrate how easy it is to create exactly what you need.     
+Join us as we walk you through the process of downloading prompts and using sample prompts to tailor your reports to perfection. Whether you're looking for specific data, unique formatting, or specialized content, we'll demonstrate how easy it is to create exactly what you need.     
 
 Discover the user-friendly tools and techniques that will transform your reporting experience! Don't miss out on this opportunity to elevate your data reporting game with Housekeeper Bee.    
 
@@ -276,15 +294,17 @@ npm run prod
 - Add identifier (IBeacon/NFC/Barcode) flag to the report before the ***{column name}***    
 e,g. Add identifier (IBeacon/NFC/Barcode) flag to the report before the 'View' column. show '✘', if empty or 'None'
 - Total number of stored item (example, 'item ABC x 3' = 3). 
-- A hyperlink to open the storage box, format like "**http𝐬://192.168.30.199:8443/storages/search/storage/storagecode/{STORAGE_BOX_CODE}</text>" .
+- A hyperlink to open the storage box, format like "**http𝐬://192.168.30.199:8443/storages/search/storage/storagecode/{STORAGE_BOX_CODE}" .
 - Filter 4th and filter label add HTML style 'style="visibility:hidden;"'
 - Add 'Storage Box Name' filter, 'Total Items' filter and 'Location Name' filter. they are grouping in the same row. Add 5px space between filters.
+- Add location bookmark links at the beginning of the report when clicking on the bookmark link do to the corresponding location card view. 
 
 <br>
 
 # What is Housekeeper Bee 
 
 ![](https://static.wixstatic.com/media/0d7edc_2e9fb1886c0c4758bb3250b5a472725b~mv2.png)
+![Housekeeper Bee Web App](./images/housekeeper_bee_web_app.png)
 
 We are excited to introduce our cutting-edge web-based application designed to simplify storage management for families and individuals. As urban living spaces become increasingly compact, our app addresses the rising demand for effective organization and efficient tracking of storage resources. It is fully compatible with desktop browsers and also available as an iOS mobile app, which operates securely on your local home network. This ensures ease of use while maintaining your data's safety and privacy, allowing users to manage their storage effortlessly from anywhere within their home.    
   
@@ -297,8 +317,3 @@ Household Items Management Features:
 - Custom Reporting: Our newly developed report server empowers users to generate customized reports based on specific prompts. With the capabilities of the Claude Desktop AI assistant, creating your favorite report has never been easier.   
   
 Ready to take control of your storage solutions? Download the app today and experience the convenience for yourself! For more information, visit our website. Please check out my GitHub repository: https://github.com/Thomas-Leung-852.
-
-
-
-
-

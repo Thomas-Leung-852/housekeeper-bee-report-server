@@ -1,12 +1,15 @@
 import Datastore from '@seald-io/nedb';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import fs from 'node:fs';
 
 class NosqlDbTools {
     constructor() {
         const __filename = fileURLToPath(import.meta.url);
         const __dirname = path.dirname(__filename);
         this.DB_DIR = path.join(__dirname, '../resources');
+
+        fs.mkdirSync(this.DB_DIR, { recursive: true });
 
         // Create a NeDB instance
         this.db = new Datastore({ filename: path.join(this.DB_DIR, 'housekeeper_bee_rpt_srv.db'), autoload: true });

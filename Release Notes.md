@@ -1,4 +1,13 @@
 # RELEASE NOTE
+## Version: v1.6.1
+Release Date: 2026/11/30
+
+### Modified
+- Upate Readme file
+
+### Bug fixed
+- auto create missing database file and 'resources' folder.
+
 ## Version: v1.6.0
 Release Date: 2026/11/28
 

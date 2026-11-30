@@ -1,0 +1,1115 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 900 920"
+   width="900"
+   height="920"
+   font-family="Arial, Helvetica, sans-serif"
+   version="1.1"
+   id="svg87"
+   sodipodi:docname="hb-report-flow.svg"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview87"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showguides="true"
+     inkscape:zoom="1.2684783"
+     inkscape:cx="450.14567"
+     inkscape:cy="81.59383"
+     inkscape:window-width="2560"
+     inkscape:window-height="1369"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg87" />
+  <defs
+     id="defs1">
+    <marker
+       id="arrow"
+       markerWidth="8"
+       markerHeight="8"
+       refX="4"
+       refY="4"
+       orient="auto">
+      <path
+         d="M0,0 L0,8 L8,4 z"
+         fill="#94a3b8"
+         id="path1" />
+    </marker>
+  </defs>
+  <!-- Background -->
+  <rect
+     width="900"
+     height="920"
+     fill="#f8f9fc"
+     rx="0"
+     id="rect1"
+     sodipodi:insensitive="true"
+     x="0"
+     y="0" />
+  <!-- ── PAGE HEADER ── -->
+  <text
+     x="450"
+     y="34"
+     text-anchor="middle"
+     font-size="18px"
+     font-weight="700"
+     fill="#1a1d2e"
+     id="text1">Housekeeper Bee — AI-Powered Report Server</text>
+  <text
+     x="450"
+     y="56"
+     text-anchor="middle"
+     font-size="12px"
+     fill="#5a607a"
+     id="text2">How Large Language Models (LLM) power the reporting workflow</text>
+  <!-- ══════════════════════════════════════════════════════
+       LANE 1 — CREATE REPORT  (x=20, w=270)
+  ══════════════════════════════════════════════════════ -->
+  <rect
+     x="20.066166"
+     y="72.066162"
+     width="269.86761"
+     height="545.00909"
+     rx="11.994119"
+     fill="#ffffff"
+     stroke="#c7d2fe"
+     stroke-width="1.63234"
+     id="rect2" />
+  <!-- header band -->
+  <rect
+     x="20"
+     y="72"
+     width="270"
+     height="64"
+     rx="12"
+     fill="#eef2ff"
+     id="rect3" />
+  <rect
+     x="20"
+     y="120"
+     width="270"
+     height="16"
+     fill="#eef2ff"
+     id="rect4" />
+  <!-- tag pill -->
+  <rect
+     x="32"
+     y="80"
+     width="72"
+     height="18"
+     rx="9"
+     fill="#4f46e5"
+     id="rect5" />
+  <text
+     x="68"
+     y="93"
+     text-anchor="middle"
+     font-size="9"
+     font-weight="700"
+     fill="#ffffff"
+     letter-spacing="0.5"
+     id="text5">✨ LANE 1</text>
+  <!-- title -->
+  <text
+     x="32"
+     y="114"
+     font-size="14"
+     font-weight="700"
+     fill="#1a1d2e"
+     id="text6">Create Report</text>
+  <text
+     x="32"
+     y="130"
+     font-size="10"
+     fill="#5a607a"
+     font-style="italic"
+     id="text7">Natural language → JSX template</text>
+  <!-- Node 1: User input -->
+  <rect
+     x="34.071907"
+     y="148.07173"
+     width="241.8562"
+     height="69.681732"
+     rx="7.9952459"
+     fill="#f8f9fc"
+     stroke="#e2e6f0"
+     stroke-width="1.64364"
+     stroke-dasharray="5, 3"
+     id="rect7" />
+  <text
+     x="155"
+     y="168"
+     text-anchor="middle"
+     font-size="18"
+     id="text8">💬</text>
+  <text
+     x="155"
+     y="184"
+     text-anchor="middle"
+     font-size="11"
+     fill="#5a607a"
+     id="text9">User describes report</text>
+  <text
+     x="155"
+     y="198"
+     text-anchor="middle"
+     font-size="11"
+     fill="#5a607a"
+     id="text10">in plain English</text>
+  <text
+     x="155"
+     y="214"
+     text-anchor="middle"
+     font-size="9px"
+     fill="#94a3b8"
+     letter-spacing="0.5"
+     id="text11">INPUT</text>
+  <!-- Arrow -->
+  <line
+     x1="155"
+     y1="220"
+     x2="155"
+     y2="240"
+     stroke="#94a3b8"
+     stroke-width="1.5"
+     marker-end="url(#arrow)"
+     id="line11" />
+  <!-- Node 2: AI -->
+  <rect
+     x="34.053802"
+     y="250.0538"
+     width="241.8924"
+     height="78.1409"
+     rx="7.9964428"
+     fill="#eef2ff"
+     stroke="#4f46e5"
+     stroke-width="1.6076"
+     id="rect11" />
+  <text
+     x="155"
+     y="272"
+     text-anchor="middle"
+     font-size="18px"
+     id="text12">🤖</text>
+  <text
+     x="155"
+     y="290"
+     text-anchor="middle"
+     font-size="11px"
+     font-weight="700"
+     fill="#4f46e5"
+     id="text13">LLM generates</text>
+  <text
+     x="155"
+     y="305"
+     text-anchor="middle"
+     font-size="11px"
+     font-weight="700"
+     fill="#4f46e5"
+     id="text14">JSX report template</text>
+  <text
+     x="155"
+     y="320"
+     text-anchor="middle"
+     font-size="9px"
+     fill="#94a3b8"
+     letter-spacing="0.5"
+     id="text15">AI GENERATION</text>
+  <!-- Arrow -->
+  <line
+     x1="155"
+     y1="334"
+     x2="155"
+     y2="354"
+     stroke="#94a3b8"
+     stroke-width="1.5"
+     marker-end="url(#arrow)"
+     id="line15" />
+  <!-- Node 3: Outcome -->
+  <rect
+     x="34"
+     y="366"
+     width="242"
+     height="58"
+     rx="8"
+     fill="#f8f9fc"
+     stroke="#c7d2fe"
+     stroke-width="1.5"
+     id="rect15" />
+  <text
+     x="155"
+     y="386"
+     text-anchor="middle"
+     font-size="18px"
+     id="text16">📄</text>
+  <text
+     x="155"
+     y="404"
+     text-anchor="middle"
+     font-size="11px"
+     font-weight="600"
+     fill="#1a1d2e"
+     id="text17">Report ready to view</text>
+  <text
+     x="155"
+     y="420"
+     text-anchor="middle"
+     font-size="9px"
+     fill="#94a3b8"
+     letter-spacing="0.5"
+     id="text18">OUTPUT</text>
+  <!-- ══════════════════════════════════════════════════════
+       LANE 2 — EDIT REPORT  (x=315, w=270)
+  ══════════════════════════════════════════════════════ -->
+  <rect
+     x="315.06558"
+     y="72.065575"
+     width="269.86884"
+     height="544.22192"
+     rx="11.994171"
+     fill="#ffffff"
+     stroke="#bbf7d0"
+     stroke-width="1.63115"
+     id="rect18" />
+  <rect
+     x="315"
+     y="72"
+     width="270"
+     height="64"
+     rx="12"
+     fill="#f0fdf4"
+     id="rect19" />
+  <rect
+     x="315"
+     y="120"
+     width="270"
+     height="16"
+     fill="#f0fdf4"
+     id="rect20" />
+  <!-- tag pill -->
+  <rect
+     x="327"
+     y="80"
+     width="72"
+     height="18"
+     rx="9"
+     fill="#16a34a"
+     id="rect21" />
+  <text
+     x="363"
+     y="93"
+     text-anchor="middle"
+     font-size="9"
+     font-weight="700"
+     fill="#ffffff"
+     letter-spacing="0.5"
+     id="text21">✏️ LANE 2</text>
+  <text
+     x="327"
+     y="114"
+     font-size="14"
+     font-weight="700"
+     fill="#1a1d2e"
+     id="text22">Edit Report</text>
+  <text
+     x="327"
+     y="130"
+     font-size="10"
+     fill="#5a607a"
+     font-style="italic"
+     id="text23">Iterative refinement via LLM</text>
+  <!-- Node 1: User input -->
+  <rect
+     x="329.06268"
+     y="148.06252"
+     width="241.8746"
+     height="68.123497"
+     rx="7.9958549"
+     fill="#f8f9fc"
+     stroke="#e2e6f0"
+     stroke-width="1.62523"
+     stroke-dasharray="5, 3"
+     id="rect23" />
+  <text
+     x="450"
+     y="168"
+     text-anchor="middle"
+     font-size="18"
+     id="text24">💬</text>
+  <text
+     x="450"
+     y="184"
+     text-anchor="middle"
+     font-size="11"
+     fill="#5a607a"
+     id="text25">User describes</text>
+  <text
+     x="450"
+     y="198"
+     text-anchor="middle"
+     font-size="11"
+     fill="#5a607a"
+     id="text26">the change needed</text>
+  <text
+     x="450"
+     y="212"
+     text-anchor="middle"
+     font-size="9px"
+     fill="#94a3b8"
+     letter-spacing="0.5"
+     id="text27">INPUT</text>
+  <line
+     x1="450"
+     y1="220"
+     x2="450"
+     y2="240"
+     stroke="#94a3b8"
+     stroke-width="1.5"
+     marker-end="url(#arrow)"
+     id="line27" />
+  <!-- Node 2: AI -->
+  <rect
+     x="329.06177"
+     y="250.06177"
+     width="241.87648"
+     height="79.701668"
+     rx="7.9959168"
+     fill="#f0fdf4"
+     stroke="#16a34a"
+     stroke-width="1.62353"
+     id="rect27" />
+  <text
+     x="450"
+     y="272"
+     text-anchor="middle"
+     font-size="18px"
+     id="text28">🤖</text>
+  <text
+     x="450"
+     y="290"
+     text-anchor="middle"
+     font-size="11px"
+     font-weight="700"
+     fill="#16a34a"
+     id="text29">LLM modifies</text>
+  <text
+     x="450"
+     y="305"
+     text-anchor="middle"
+     font-size="11px"
+     font-weight="700"
+     fill="#16a34a"
+     id="text30">existing template</text>
+  <text
+     x="450"
+     y="322"
+     text-anchor="middle"
+     font-size="9px"
+     fill="#94a3b8"
+     letter-spacing="0.5"
+     id="text31">AI REFINEMENT</text>
+  <line
+     x1="450"
+     y1="334"
+     x2="450"
+     y2="354"
+     stroke="#94a3b8"
+     stroke-width="1.5"
+     marker-end="url(#arrow)"
+     id="line31" />
+  <!-- Node 3: Outcome -->
+  <rect
+     x="329"
+     y="366"
+     width="242"
+     height="58"
+     rx="8"
+     fill="#f8f9fc"
+     stroke="#bbf7d0"
+     stroke-width="1.5"
+     id="rect31" />
+  <text
+     x="450"
+     y="386"
+     text-anchor="middle"
+     font-size="18px"
+     id="text32">📄</text>
+  <text
+     x="450"
+     y="404"
+     text-anchor="middle"
+     font-size="11px"
+     font-weight="600"
+     fill="#1a1d2e"
+     id="text33">Updated report ready</text>
+  <text
+     x="450"
+     y="420"
+     text-anchor="middle"
+     font-size="9px"
+     fill="#94a3b8"
+     letter-spacing="0.5"
+     id="text34">OUTPUT</text>
+  <!-- ══════════════════════════════════════════════════════
+       LANE 3 — REPORT INSIGHT  (x=610, w=270)
+  ══════════════════════════════════════════════════════ -->
+  <rect
+     x="610.06616"
+     y="72.066162"
+     width="269.86765"
+     height="545.00903"
+     rx="11.994119"
+     fill="#ffffff"
+     stroke="#e9d5ff"
+     stroke-width="1.63233"
+     id="rect34" />
+  <rect
+     x="610"
+     y="72"
+     width="270"
+     height="76"
+     rx="12"
+     fill="#fdf4ff"
+     id="rect35" />
+  <rect
+     x="610"
+     y="130"
+     width="270"
+     height="18"
+     fill="#fdf4ff"
+     id="rect36" />
+  <!-- tag pill -->
+  <rect
+     x="622"
+     y="80"
+     width="72"
+     height="18"
+     rx="9"
+     fill="#7c3aed"
+     id="rect37" />
+  <text
+     x="658"
+     y="93"
+     text-anchor="middle"
+     font-size="9"
+     font-weight="700"
+     fill="#ffffff"
+     letter-spacing="0.5"
+     id="text37">🔍 LANE 3</text>
+  <text
+     x="622"
+     y="114"
+     font-size="14"
+     font-weight="700"
+     fill="#1a1d2e"
+     id="text38">Report Insight</text>
+  <text
+     x="622"
+     y="128"
+     font-size="10"
+     fill="#5a607a"
+     font-style="italic"
+     id="text39">Reverse Prompt Engineering</text>
+  <!-- warning note -->
+  <text
+     x="622"
+     y="143"
+     font-size="9"
+     fill="#7c3aed"
+     id="text40">⚠️ Requires Remote AI Processor (32 GB RAM)</text>
+  <!-- Node 1: User input -->
+  <rect
+     x="624"
+     y="160"
+     width="242"
+     height="52"
+     rx="8"
+     fill="#f8f9fc"
+     stroke="#e2e6f0"
+     stroke-width="1.5"
+     stroke-dasharray="5,3"
+     id="rect40" />
+  <text
+     x="745"
+     y="178"
+     text-anchor="middle"
+     font-size="18"
+     id="text41">📂</text>
+  <text
+     x="745"
+     y="194"
+     text-anchor="middle"
+     font-size="11"
+     fill="#5a607a"
+     id="text42">User opens any report file</text>
+  <text
+     x="745"
+     y="207"
+     text-anchor="middle"
+     font-size="9"
+     fill="#94a3b8"
+     letter-spacing="0.5"
+     id="text43">INPUT</text>
+  <line
+     x1="745"
+     y1="214"
+     x2="745"
+     y2="228"
+     stroke="#94a3b8"
+     stroke-width="1.5"
+     marker-end="url(#arrow)"
+     id="line43" />
+  <!-- Prompt Chaining box -->
+  <rect
+     x="624.12915"
+     y="240.12869"
+     width="241.74178"
+     height="241.96169"
+     rx="9.9893293"
+     fill="#fefce8"
+     stroke="#fde047"
+     stroke-width="1.75782"
+     stroke-dasharray="6, 3"
+     id="rect43" />
+  <rect
+     x="694"
+     y="233"
+     width="102"
+     height="14"
+     rx="7"
+     fill="#fefce8"
+     id="rect44" />
+  <text
+     x="745"
+     y="243"
+     text-anchor="middle"
+     font-size="9px"
+     font-weight="700"
+     fill="#ca8a04"
+     letter-spacing="0.5"
+     id="text44">⛓ PROMPT CHAINING</text>
+  <!-- Stage 1 -->
+  <text
+     x="745"
+     y="262"
+     text-anchor="middle"
+     font-size="9px"
+     font-weight="700"
+     fill="#ca8a04"
+     letter-spacing="0.5"
+     id="text45">STAGE 1</text>
+  <rect
+     x="636.125"
+     y="266.125"
+     width="217.75"
+     height="79.035347"
+     rx="7.9908257"
+     fill="#fdf4ff"
+     stroke="#7c3aed"
+     stroke-width="1.75"
+     id="rect45" />
+  <text
+     x="745"
+     y="288"
+     text-anchor="middle"
+     font-size="18px"
+     id="text46">🧠</text>
+  <text
+     x="745"
+     y="306"
+     text-anchor="middle"
+     font-size="11px"
+     font-weight="700"
+     fill="#7c3aed"
+     id="text47">LLM reads &amp; understands</text>
+  <text
+     x="745"
+     y="319"
+     text-anchor="middle"
+     font-size="11px"
+     font-weight="700"
+     fill="#7c3aed"
+     id="text48">the report code</text>
+  <text
+     x="745"
+     y="339"
+     text-anchor="middle"
+     font-size="9px"
+     fill="#94a3b8"
+     letter-spacing="0.5"
+     id="text49">THINKING / REASONING MODEL</text>
+  <line
+     x1="745"
+     y1="348"
+     x2="745"
+     y2="362"
+     stroke="#94a3b8"
+     stroke-width="1.5"
+     marker-end="url(#arrow)"
+     id="line49" />
+  <!-- Stage 2 -->
+  <text
+     x="745"
+     y="375"
+     text-anchor="middle"
+     font-size="9px"
+     font-weight="700"
+     fill="#ca8a04"
+     letter-spacing="0.5"
+     id="text50">STAGE 2</text>
+  <rect
+     x="636.14752"
+     y="382.14749"
+     width="217.70497"
+     height="74.567017"
+     rx="7.9891734"
+     fill="#fdf4ff"
+     stroke="#7c3aed"
+     stroke-width="1.79502"
+     id="rect50" />
+  <text
+     x="745"
+     y="402"
+     text-anchor="middle"
+     font-size="18px"
+     id="text51">✍️</text>
+  <text
+     x="745"
+     y="419"
+     text-anchor="middle"
+     font-size="11px"
+     font-weight="700"
+     fill="#7c3aed"
+     id="text52">LLM synthesises</text>
+  <text
+     x="745"
+     y="432"
+     text-anchor="middle"
+     font-size="11px"
+     font-weight="700"
+     fill="#7c3aed"
+     id="text53">plain-English prompt</text>
+  <text
+     x="745"
+     y="446"
+     text-anchor="middle"
+     font-size="9px"
+     fill="#94a3b8"
+     letter-spacing="0.5"
+     id="text54">DEFAULT MODEL</text>
+  <!-- sub note inside chain box -->
+  <text
+     x="745"
+     y="470"
+     text-anchor="middle"
+     font-size="9px"
+     fill="#ca8a04"
+     font-style="italic"
+     id="text55">Reverse Prompt Engineering: code → language</text>
+  <!-- Arrow out of chain box -->
+  <line
+     x1="743.42334"
+     y1="486.05829"
+     x2="743.42334"
+     y2="508.05829"
+     stroke="#94a3b8"
+     stroke-width="1.5"
+     marker-end="url(#arrow)"
+     id="line57" />
+  <!-- Node: Insight result -->
+  <rect
+     x="624"
+     y="516"
+     width="242"
+     height="52"
+     rx="8"
+     fill="#f8f9fc"
+     stroke="#e9d5ff"
+     stroke-width="1.5"
+     id="rect57" />
+  <text
+     x="745"
+     y="535.62299"
+     text-anchor="middle"
+     font-size="18px"
+     id="text57">💡</text>
+  <text
+     x="745"
+     y="548"
+     text-anchor="middle"
+     font-size="11px"
+     font-weight="600"
+     fill="#1a1d2e"
+     id="text58">Title · Description · Prompt</text>
+  <text
+     x="745"
+     y="561"
+     text-anchor="middle"
+     font-size="9px"
+     fill="#94a3b8"
+     letter-spacing="0.5"
+     id="text59">INSIGHT RESULT</text>
+  <line
+     x1="745"
+     y1="572"
+     x2="745"
+     y2="586"
+     stroke="#94a3b8"
+     stroke-width="1.5"
+     marker-end="url(#arrow)"
+     id="line59" />
+  <!-- Node: Optional recreate -->
+  <rect
+     x="624"
+     y="502"
+     width="242"
+     height="20"
+     rx="8"
+     fill="none"
+     id="rect59" />
+  <!-- (collapsed — just a small note) -->
+  <text
+     x="745"
+     y="602"
+     text-anchor="middle"
+     font-size="10px"
+     fill="#5a607a"
+     id="text60">🔁 Optional: Recreate → back to Lane 1</text>
+  <!-- ══════════════════════════════════════════════════════
+       TECHNIQUE PILLS
+  ══════════════════════════════════════════════════════ -->
+  <rect
+     x="20"
+     y="626"
+     width="148"
+     height="22"
+     rx="11"
+     fill="#eef2ff"
+     stroke="#c7d2fe"
+     stroke-width="1.5"
+     id="rect60" />
+  <text
+     x="94"
+     y="641"
+     text-anchor="middle"
+     font-size="10px"
+     font-weight="600"
+     fill="#4f46e5"
+     id="text61">🤖 LLM Code Generation</text>
+  <rect
+     x="178"
+     y="626"
+     width="154"
+     height="22"
+     rx="11"
+     fill="#f0fdf4"
+     stroke="#bbf7d0"
+     stroke-width="1.5"
+     id="rect61" />
+  <text
+     x="255"
+     y="641"
+     text-anchor="middle"
+     font-size="10px"
+     font-weight="600"
+     fill="#16a34a"
+     id="text62">🔄 LLM Code Modification</text>
+  <rect
+     x="342"
+     y="626"
+     width="198"
+     height="22"
+     rx="11"
+     fill="#fdf4ff"
+     stroke="#e9d5ff"
+     stroke-width="1.5"
+     id="rect62" />
+  <text
+     x="441"
+     y="641"
+     text-anchor="middle"
+     font-size="10px"
+     font-weight="600"
+     fill="#7c3aed"
+     id="text63">🔍 Reverse Prompt Engineering</text>
+  <rect
+     x="550"
+     y="626"
+     width="124"
+     height="22"
+     rx="11"
+     fill="#fefce8"
+     stroke="#fde047"
+     stroke-width="1.5"
+     id="rect63" />
+  <text
+     x="612"
+     y="641"
+     text-anchor="middle"
+     font-size="10px"
+     font-weight="600"
+     fill="#ca8a04"
+     id="text64">⛓ Prompt Chaining</text>
+  <!-- ══════════════════════════════════════════════════════
+       BACKEND COMPATIBILITY TABLE
+  ══════════════════════════════════════════════════════ -->
+  <rect
+     x="20"
+     y="656"
+     width="860"
+     height="192"
+     rx="12"
+     fill="#ffffff"
+     stroke="#e2e6f0"
+     stroke-width="1.5"
+     id="rect64" />
+  <!-- table header band -->
+  <rect
+     x="20"
+     y="656"
+     width="860"
+     height="36"
+     rx="12"
+     fill="#ffffff"
+     id="rect65" />
+  <rect
+     x="20"
+     y="676"
+     width="860"
+     height="16"
+     fill="#ffffff"
+     id="rect66" />
+  <text
+     x="36"
+     y="679"
+     font-size="13px"
+     font-weight="700"
+     fill="#1a1d2e"
+     id="text66">⚙️ AI Backend Compatibility</text>
+  <text
+     x="234"
+     y="677"
+     font-size="11px"
+     fill="#5a607a"
+     font-family="monospace"
+     id="text67">configured via .env</text>
+  <line
+     x1="20"
+     y1="692"
+     x2="880"
+     y2="692"
+     stroke="#e2e6f0"
+     stroke-width="1"
+     id="line67" />
+  <!-- col headers -->
+  <rect
+     x="20"
+     y="692"
+     width="860"
+     height="28"
+     fill="#f8f9fc"
+     id="rect67" />
+  <text
+     x="200"
+     y="710"
+     font-size="10px"
+     font-weight="600"
+     fill="#5a607a"
+     letter-spacing="0.5"
+     id="text68">BACKEND</text>
+  <text
+     x="490"
+     y="710"
+     text-anchor="middle"
+     font-size="10px"
+     font-weight="600"
+     fill="#5a607a"
+     letter-spacing="0.5"
+     id="text69">LANE 1 · CREATE</text>
+  <text
+     x="650"
+     y="710"
+     text-anchor="middle"
+     font-size="10px"
+     font-weight="600"
+     fill="#5a607a"
+     letter-spacing="0.5"
+     id="text70">LANE 2 · EDIT</text>
+  <text
+     x="810"
+     y="710"
+     text-anchor="middle"
+     font-size="10px"
+     font-weight="600"
+     fill="#5a607a"
+     letter-spacing="0.5"
+     id="text71">LANE 3 · INSIGHT</text>
+  <line
+     x1="20"
+     y1="720"
+     x2="880"
+     y2="720"
+     stroke="#e2e6f0"
+     stroke-width="1"
+     id="line71" />
+  <!-- Row 1: Cloud Model -->
+  <text
+     x="36"
+     y="742"
+     font-size="12px"
+     font-weight="600"
+     fill="#1a1d2e"
+     id="text72">☁️ Cloud Model</text>
+  <text
+     x="490"
+     y="742"
+     text-anchor="middle"
+     font-size="16px"
+     fill="#16a34a"
+     id="text73">✓</text>
+  <text
+     x="650"
+     y="742"
+     text-anchor="middle"
+     font-size="16px"
+     fill="#16a34a"
+     id="text74">✓</text>
+  <text
+     x="810"
+     y="742"
+     text-anchor="middle"
+     font-size="16px"
+     fill="#dc2626"
+     id="text75">✗</text>
+  <line
+     x1="20"
+     y1="752"
+     x2="880"
+     y2="752"
+     stroke="#e2e6f0"
+     stroke-width="1"
+     id="line75" />
+  <!-- Row 2: RPi -->
+  <text
+     x="36"
+     y="774"
+     font-size="12px"
+     font-weight="600"
+     fill="#1a1d2e"
+     id="text76">🍓 RPi 5 Local Model</text>
+  <text
+     x="490"
+     y="774"
+     text-anchor="middle"
+     font-size="16px"
+     fill="#16a34a"
+     id="text77">✓</text>
+  <text
+     x="650"
+     y="774"
+     text-anchor="middle"
+     font-size="16px"
+     fill="#16a34a"
+     id="text78">✓</text>
+  <text
+     x="810"
+     y="774"
+     text-anchor="middle"
+     font-size="16px"
+     fill="#dc2626"
+     id="text79">✗</text>
+  <line
+     x1="20"
+     y1="784"
+     x2="880"
+     y2="784"
+     stroke="#e2e6f0"
+     stroke-width="1"
+     id="line79" />
+  <!-- Row 3: Remote AI Processor -->
+  <text
+     x="36"
+     y="806"
+     font-size="12px"
+     font-weight="600"
+     fill="#1a1d2e"
+     id="text80">🖥️ Remote AI Processor</text>
+  <text
+     x="220"
+     y="806"
+     font-size="10px"
+     fill="#5a607a"
+     id="text81">(32 GB RAM)</text>
+  <text
+     x="490"
+     y="806"
+     text-anchor="middle"
+     font-size="16px"
+     fill="#16a34a"
+     id="text82">✓</text>
+  <text
+     x="650"
+     y="806"
+     text-anchor="middle"
+     font-size="16px"
+     fill="#16a34a"
+     id="text83">✓</text>
+  <text
+     x="810"
+     y="806"
+     text-anchor="middle"
+     font-size="16px"
+     fill="#16a34a"
+     id="text84">✓</text>
+  <!-- ══════════════════════════════════════════════════════
+       FOOTER NOTE
+  ══════════════════════════════════════════════════════ -->
+  <g
+     id="g87"
+     transform="translate(0,60)">
+    <rect
+       x="20"
+       y="796"
+       width="860"
+       height="52"
+       rx="10"
+       fill="#ffffff"
+       stroke="#e2e6f0"
+       stroke-width="1.5"
+       id="rect84" />
+    <text
+       x="450"
+       y="818"
+       text-anchor="middle"
+       font-size="12px"
+       fill="#1a1d2e"
+       id="text85"><tspan
+         font-weight="700"
+         id="tspan84">No coding required.</tspan><tspan
+         fill="#5a607a"
+         id="tspan85">Business users describe what they need in plain English — the LLM handles the rest.</tspan></text>
+    <text
+       x="450"
+       y="838"
+       text-anchor="middle"
+       font-size="11px"
+       fill="#5a607a"
+       id="text87">Lane 3 demonstrates two AI techniques in one feature: <tspan
+   font-weight="700"
+   fill="#1a1d2e"
+   id="tspan86">Prompt Chaining</tspan> &amp; <tspan
+   font-weight="700"
+   fill="#1a1d2e"
+   id="tspan87">Reverse Prompt Engineering</tspan>.</text>
+  </g>
+</svg>
