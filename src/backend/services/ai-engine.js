@@ -105,7 +105,7 @@ async function checkAvailability() {
     clearTimeout(timeoutId);
     return res.ok;
   } catch (err) {
-    
+
     console.log(`inside checkAvailability (error): ${err.message}, url: ${ollamaBase()}/api/tags `);
 
     console.error(`[ai-engine] availability check failed (${ENGINE}):`, err.message);
@@ -212,7 +212,7 @@ async function _generateProcessor({ systemPrompt, userPrompt, signal, options, p
         top_p:       parseFloat(process.env.AI_TOP_P      ?? '0.95'),           // nucleus sampling, filters unlikely tokens
         top_k:       parseInt(process.env.AI_TOP_K      ?? '40', 10),           // model only picks from top 10-20 most likely tokens = more deterministic, faster, less "creative" wandering
         seed:        parseInt(process.env.AI_SEED         ?? '42', 10),         // reproducible output across runs
-        num_ctx:     parseInt(process.env.AI_CONTEXT_WINDOW ?? '4096', 10),     //16GB system RAN can try 16384
+        num_ctx:     parseInt(process.env.AI_CONTEXT_WINDOW ?? '16384', 10),    // 32GB shared CPU/GPU box
         num_predict: parseInt(process.env.AI_NUM_PREDICT ?? '-1', 10),          // output token limit. JSX report rarely needs more than 3,000 output tokens. Ollama default 1.1
         repeat_penalty: parseFloat(process.env.AI_REPEAT_PENALTY ?? '1.1'),     // softer penalty, better for repetitive code patterns. default 1.1
         ...options,

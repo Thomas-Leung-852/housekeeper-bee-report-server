@@ -1,5 +1,5 @@
 // inject the table column sorting to table id = sortableTable
-tbColHdr = () => {
+tbColHdr_del = () => {
     const tables = document.querySelectorAll('table[id^="sort"]');
 
     tables.forEach(table => {
@@ -24,9 +24,133 @@ tbColHdr = () => {
                 });
 
                 rows.forEach(row => table.appendChild(row));
+
+                appendTableSummary(table);
             });
         });
     });
+}
+
+tbColHdr = () => {
+    const tables = document.querySelectorAll('table[id^="sort"]');
+
+    tables.forEach(table => {
+        const headers = table.querySelectorAll('th');
+
+        headers.forEach((header, index) => {
+            header.style.cursor = 'pointer';
+            header.addEventListener('click', () => {
+
+                // ← scope to tbody rows only, never touches tfoot
+                const tbody = table.querySelector('tbody');
+                if (!tbody) return;
+
+                const rows = Array.from(tbody.querySelectorAll('tr'));
+                const isAscending = header.classList.toggle('asc');
+
+                rows.sort((a, b) => {
+                    const aText = a.cells[index]?.textContent.trim() ?? '';
+                    const bText = b.cells[index]?.textContent.trim() ?? '';
+
+                    const aValue = isNaN(aText) ? aText : parseFloat(aText);
+                    const bValue = isNaN(bText) ? bText : parseFloat(bText);
+
+                    if (aValue < bValue) return isAscending ? -1 : 1;
+                    if (aValue > bValue) return isAscending ? 1 : -1;
+                    return 0;
+                });
+
+                // ← append sorted rows back into tbody only
+                rows.forEach(row => tbody.appendChild(row));
+
+                // ← rebuild summary after sort
+                appendTableSummary(table);
+            });
+        });
+    });
+}
+
+// update all table 
+function updateAllTableSummaries() {
+    document.querySelectorAll('table[id^="sort"]').forEach(tb => appendTableSummary(tb));
+}
+
+//
+function appendTableSummary(tb) {
+    const skipHeaders = ['seq', 'no', '#', 'barcode'];
+    const allHeaders = Array.from(tb.querySelectorAll('thead th'));
+
+    // Aggressive cleanup — remove ALL tfoot and any stray summary rows
+    tb.querySelectorAll('tfoot').forEach(el => el.remove());
+    tb.querySelectorAll('tr.summary-row').forEach(el => el.remove());
+
+    // Only count visible tbody rows
+    const visibleRows = Array.from(tb.querySelectorAll('tbody tr'))
+        .filter(row => row.style.display !== 'none');
+
+    const summaryValues = [];
+
+    allHeaders.forEach((th, columnIndex) => {
+        const headerLabel = th.textContent.trim();
+
+        if (columnIndex === 0 || !headerLabel || skipHeaders.includes(headerLabel.toLowerCase())) {
+            summaryValues.push(null);
+            return;
+        }
+
+        const isNumericColumn = visibleRows.some(row => {
+            const cell = row.cells[columnIndex];
+            if (!cell) return false;
+            const text = cell.textContent.trim();
+            return text !== '' && !isNaN(Number(text));
+        });
+
+        if (!isNumericColumn) {
+            summaryValues.push(null);
+            return;
+        }
+
+        const total = visibleRows.reduce((sum, row) => {
+            const cell = row.cells[columnIndex];
+            if (!cell) return sum;
+            const text = cell.textContent.trim();
+            const value = Number(text);
+            return !isNaN(value) && text !== '' ? sum + value : sum;
+        }, 0);
+
+        summaryValues.push(total);
+    });
+
+    const hasNumericColumn = summaryValues.some(v => v !== null);
+    if (!hasNumericColumn) return;
+
+    // Build tfoot AFTER tbody
+    const tfoot = document.createElement('tfoot');
+    const tr = document.createElement('tr');
+    tr.classList.add('summary-row');
+
+    summaryValues.forEach((value, index) => {
+        const td = document.createElement('td');
+        if (index === 0) {
+            td.textContent = 'Total';
+            td.style.fontWeight = 'bold';
+            td.style.textAlign = 'left';
+            td.style.padding = '20px';
+        } else if (value !== null) {
+            td.textContent = value;
+            td.style.fontWeight = 'bold';
+            td.style.textAlign = 'center';
+        } else {
+            td.textContent = '';
+            td.style.textAlign = 'center';
+        }
+        tr.appendChild(td);
+    });
+
+    tfoot.appendChild(tr);
+
+    // Ensure tfoot is always the last element in the table
+    tb.appendChild(tfoot);
 }
 
 // inject the table column filter to table id = sortableTable
@@ -121,6 +245,7 @@ tbColFilter = (objId, idx) => {
     function filterTable() {
         const filterValue = filterSelect.value;
         const rows = dataTable.getElementsByTagName('tr');
+        const targetTerms = ['count', 'item count', 'items', 'total', 'total items'];
 
         // Loop through all rows, hiding those that don't match the filter
         for (let i = 1; i < rows.length; i++) { // Start at 1 to skip the header row
@@ -137,16 +262,18 @@ tbColFilter = (objId, idx) => {
         //update row count
         const tbs = document.querySelectorAll('table[id^="sort"]');
 
-        tbs.forEach( (tb) => {
+        tbs.forEach((tb) => {
+            //Number of rows 
             const allRows = tb.querySelectorAll('tbody tr');
             const visibleRows = Array.from(allRows).filter(tr => tr.offsetParent !== null);
             const tbLabel = document.getElementById(`tableRrdCnt_${tb.id}`);
 
-            if(tbLabel){
-                tbLabel.textContent  = `Total row: ${visibleRows.length}`;
+            if (tbLabel) {
+                tbLabel.innerHTML = `<br>Total row: ${visibleRows.length}<br>`;
             }
         });
 
+         updateAllTableSummaries();
     }
 
     if (filterSelect) {
@@ -156,7 +283,6 @@ tbColFilter = (objId, idx) => {
         // Event listener for filtering the table when the dropdown changes
         filterSelect.addEventListener('change', filterTable);
     }
-
 }
 
 // inject code to export table data to JSON string
@@ -338,6 +464,11 @@ init = () => {
         }
         event.cancelable;
     });
+
+        // On page load
+    //document.addEventListener('DOMContentLoaded', () => {
+        updateAllTableSummaries();
+   // });
 
 }
 

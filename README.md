@@ -81,7 +81,7 @@ AI_ENGINE=ai_processor
 AI_PROCESSOR_URL=http://192.168.1.100:3000
 AI_PROCESSOR_KEY=mysecretkey
 AI_PROCESSOR_MODE=coder        # coder | thinking | default
-AI_CONTEXT_WINDOW=4096         # increase to 16384 for 16GB+ RAM
+AI_CONTEXT_WINDOW=16384        # 16GB+ RAM; increase further on 32GB+ boxes if templates are large
 ```
 
 **AI Processor Modes:**
@@ -197,31 +197,33 @@ external.service.report-service.secret=${print_server_service_secret}
 
 We have provided several reports for your reference. 
 
-#### 1. Main Page - Report listing
+### 1. Main Page - Lists every available report template, ready to view, edit, or generate a report from.
 ![Main Screen](./images/Main%20screen.png)
 
-#### 2. Report
+### 2. Report - Runs a selected template against live inventory data and renders the output report.
 ![](https://static.wixstatic.com/media/0d7edc_a17e7e0d4a98489d92198e7c11d7ec48~mv2.jpg)
 
-#### 2. Styled Report
+### 3. Styled Report - The same report rendered with a chosen theme (dark, light, or print) applied.
 ![](https://static.wixstatic.com/media/0d7edc_050a015a5b68446ebaeb06f5c708dfb8~mv2.jpg)
 
-#### 3. Manage existing Report Templates 
-***(Pre-view, view source code, download, rename, edit report template and prompt inversion)***   
-
+### 4. Manage Existing Report Templates - Preview, view source code, download, rename, edit, or run prompt inversion on any saved template.
 ![Report Template Manager](./images/report_template_manager.png)
 
-### 4. Create Report Template - Generates new report templates from natural language user prompts.
+### 5. Create Report Template - Generates new report templates from natural language user prompts.
 ![AI Template Generator](./images/AI%20Template%20Generator.png)
 
-### 5. Edit Report Template - Modifies existing report templates using natural language user prompts. 
+### 6. Edit Report Template - Modifies existing report templates using natural language user prompts.
 ![AI Template Editor](./images/AI%20Template%20Editor.png)
 
-### 6. Application setting for configuring iframe sandbox permissions.
+### 7. Application Setting - Configures iframe sandbox permissions and other security options.
 ![Application Setting](./images/App%20Setting.png)
 
-### 7. Prompt Inversion - Reverse-engineers a reusable user prompt directly from existing source code.   
+### 8. Prompt Inversion - Reverse-engineers a reusable user prompt directly from existing source code.
 ![Prompt inversion](./images/prompt_inversion.png)
+
+### 9. Debugger - Diagnoses bugs and UI/UX issues in a report template, drafts and refines a fix prompt, then builds and previews the fix side-by-side with the live report before saving.
+![Debugger](./images/debugger.png)
+
 <br>
 
 

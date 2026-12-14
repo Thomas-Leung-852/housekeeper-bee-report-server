@@ -12,6 +12,9 @@ import { dbInstance as db } from '../utils/nosqlDbTools.js'
 import jwt from 'jsonwebtoken';
 import appSettingRouter from './appSettingRoutes.js';
 import invertTemplateRouter from './invertTemplateRoute.js';
+import engineInfoRouter from './engineInfoRoute.js';
+import refinePromptRouter from './refinePromptRoute.js';
+import debuggerRouter, { draftCache, draftKey } from './debuggerRoute.js';
 import { aiEngine } from '../services/ai-engine.js';
 
 //******************************************** */
@@ -98,6 +101,15 @@ router.use('/app-settings', appSettingRouter);
 // Prompt Inversion — analyse a JSX template and return a plain-English prompt
 router.use('/', invertTemplateRouter);
 
+// Engine info — returns active AI engine type (no auth required)
+router.use('/', engineInfoRouter);
+
+// AI Code Advisor — refine prompt with coder-small analysis
+router.use('/', refinePromptRouter);
+
+// Debugger — check selected code and suggest fix prompt (ai_processor only)
+router.use('/', debuggerRouter);
+
 // Session token verification
 const verifyToken = (req, res, next) => {
   const token = req.headers.authorization?.replace('Bearer ', '');
@@ -109,13 +121,8 @@ const verifyToken = (req, res, next) => {
   next();
 };
 
-// Get housekeeper bee session token
-// router.get('/housekeeper_bee/session_token', (req, res) => {
-//   return {'session_token': 'aa-bb-cc-dd'};
-// });
-
 //*************************************************** */
-// Get Cliam from session token 
+// Get Cliam from session token
 // if run on client side jsonwebtoken cause error
 //*************************************************** */
 router.get('/decode/:sessionToken', (req, res) => {
@@ -236,7 +243,7 @@ router.get('/error/:errCode/:msg', async (req, res) => {
   res.send(`<html><body>Code:${errCode}<br>Error:${msg}</body></html>`);
 });
 
-// Missing sesson token 
+// Missing sesson token
 router.get('/reports/render/:templateName/:cssStyle/', async (req, res) => {
   res.send(prepareErrPg('9000', 'Session Expired. Please login from Housekeeper Bee again.'));
 });
@@ -247,8 +254,9 @@ router.get('/reports/render/:templateName/:cssStyle/:sessionToken', async (req, 
     const { templateName } = req.params;
     const { cssStyle } = req.params;
     const { sessionToken } = req.params;
-    const { format = 'html' } = req.query;
-
+    const { format = 'html', debug_mode } = req.query;               // ← added debug_mode
+    const debugMode = debug_mode === 'true' || debug_mode === '1';   // ← added (Debugger: select-to-highlight)
+    
     const apiUrl = process.env.HOUSEKEEPER_BEE_API_URL;
     const apiKey = process.env.HOUSEKEEPER_BEE_API_KEY;
 
@@ -260,8 +268,16 @@ router.get('/reports/render/:templateName/:cssStyle/:sessionToken', async (req, 
       data = getSampleData();
     }
 
-    // Render report
-    const html = await renderReport(templateName, cssStyle, data);
+    // ── Draft cache check (Debugger preview) ──────────────────────────────
+    // If the debugger stored a draft for this file+session, render it
+    // instead of the on-disk version so the user can preview before saving.
+    const draftSafeName = path.basename(templateName) + '.jsx';
+    const cachedDraft = draftCache.get(draftKey(sessionToken, draftSafeName));
+    // ─────────────────────────────────────────────────────────────────────
+
+    // Render report (pass draft code if available, otherwise reads from disk;
+    // debugMode only ever true when the Debugger's own iframe requests it)
+    const html = await renderReport(templateName, cssStyle, data, cachedDraft ?? null, debugMode);  // ← added debugMode
 
     if (format === 'json') {
       res.json({ success: true, html, data });
@@ -295,7 +311,7 @@ router.get('/download-prompt-template', (req, res) => {
 router.get('/proxy-barcode', async (req, res) => {
   try {
 
-    await new Promise(r => setTimeout(r, 500)); // delay 
+    await new Promise(r => setTimeout(r, 500)); // delay
 
     const barcodeUrl = req.query.url;
     const response = await fetch(barcodeUrl);
@@ -820,8 +836,8 @@ function getSampleData() {
   ];
 }
 
-/*********************************************************************************************************************** 
-* report template file management 
+/***********************************************************************************************************************
+* report template file management
 ********************************************************************************************************************** */
 
 // File list
@@ -848,16 +864,8 @@ router.get('/files', verifyToken, async (req, res) => {
 });
 
 
-// Upload file 
+// Upload file
 router.post('/upload', verifyToken, upload.single('file'), async (req, res) => {
-  // if (!req.file) {
-  //   return res.status(400).json({ error: 'No file uploaded' });
-  // }
-  // res.json({ 
-  //   message: 'File uploaded successfully',
-  //   filename: req.file.filename 
-  // });
-
   try {
     if (!req.file) {
       return res.status(400).json({ error: 'No file uploaded' });
@@ -898,7 +906,7 @@ router.post('/upload', verifyToken, upload.single('file'), async (req, res) => {
   }
 });
 
-// Delete file 
+// Delete file
 router.delete('/files', verifyToken, async (req, res) => {
   try {
     const { files } = req.body;
@@ -979,4 +987,3 @@ router.get('/download/:filename', verifyToken, async (req, res) => {
 });
 
 export default router;
-

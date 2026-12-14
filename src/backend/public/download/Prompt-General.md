@@ -52,6 +52,12 @@ D. STYLING RULES:
 - Combine styles: style={{...styles.statCard, ...styles.cardSuccess}}
 - Do NOT define the styles object yourself - it will be injected at runtime
 - Do NOT include styles as a component prop
+- `styles` is a pre-injected global — it is already declared and available in every
+  template. Declaring it yourself (even to "update" or "extend" an entry) throws:
+  Identifier 'styles' has already been declared.
+- To add or override a style on an element that already uses style={styles.xxx},
+  spread the existing object and add/override keys inline instead:
+  style={{ ...styles.td, textAlign: 'center' }}
 - Report title font size 20px
 - Report subtitle font size 16px
 - Report profile font size 12px 
@@ -185,5 +191,4 @@ P. Each table has a label that displays the total number of rows.
    e.g. for id="sortableTable_1" → label id="tableRrdCnt_sortableTable_1"
             for id="sortableTable_2" → label id="tableRrdCnt_sortableTable_2"
    add '<div class="page-break-after"></div>' after the 'Total number of rows'
-
 

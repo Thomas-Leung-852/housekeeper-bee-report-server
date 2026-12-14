@@ -1,4 +1,16 @@
 # RELEASE NOTE
+## Version: v1.7.0
+Release Date: 2026/12/15
+
+### New
+- AI Debugger: Automatically diagnoses bugs and UI/UX issues in report templates, drafts and refines a targeted fix prompt, and builds a side-by-side preview against the live report before saving. Before generating the build, the Debugger evaluates the complexity of the fix prompt to automatically select the optimal AI model for processing.
+
+### Modified
+- File Viewer: Added Ask AI Advisor and Suggested Prompts to help refine report templates using natural language across different model sizes. Ask AI Advisor reviews and enhances your initial prompt before execution, significantly improving the success rate of UI/UX modifications.
+
+### Bugs fixed
+N/A
+
 ## Version: v1.6.1
 Release Date: 2026/11/30
 

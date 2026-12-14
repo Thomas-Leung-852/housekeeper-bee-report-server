@@ -1,0 +1,54 @@
+{
+  "sections": [
+    {
+      "title": "✅ Good prompts",
+      "items": [
+        "Line 19 — replace `<br />` with nothing (remove the line entirely)",
+        "Line 42 — change maxWidth: '300px' to maxWidth: '500px' in the filter-select-1 style",
+        "Remove all standalone `<br />` lines inside the div with id='filterArea_1'",
+        "Line 10 — change the value of reportTitle from 'hello world!' to 'Housekeeper Bee Report'",
+        "After the closing `</select>` on line 25, add a new `<select>` element with id='filter-select-4' matching the same style as the others",
+        "In the `<thead>` row starting on line 31, add a new `<th>` cell after the Barcode column with the text 'iBeacon'"
+      ]
+    },
+    {
+      "title": "❌ Avoid",
+      "items": [
+        "'delete `<br />`' → say 'replace `<br />` with nothing (remove the line entirely)' instead",
+        "'remove the line break' → be specific: which line, which element or id",
+        "'make it look better' → describe the exact property and value to change",
+        "'add a column' → say which table, which line, and what the column heading should be",
+        "'fix the title' → say the exact current value and the exact new value"
+      ]
+    },
+    {
+      "title": "💡 Tips",
+      "items": [
+        "Deletions — say 'replace X with nothing (remove entirely)' so the coder knows to delete, not blank out",
+        "Additions — say 'after line N, insert...' or 'after the closing tag of element X, add...'",
+        "Anchor by id or text, not just line number — line numbers shift after every Build",
+        "One change per sentence — the coder applies them in order, keeping each instruction clear",
+        "Send all related changes in one message — the Advisor skips anything already in the Suggested Prompt",
+        "If the Advisor repeats a change already listed, ignore it and edit the Suggested Prompt manually"
+      ]
+    },
+    {
+      "title": "🗂️ Data structure tips",
+      "items": [
+        "To show all available fields in a report footer, prompt: 'Add a collapsible footer section below the table titled Data Structure. For each field in data[0], show the field name, data type (typeof value), and sample value (first 50 characters). Format it as a small monospace table with 3 columns: Field | Type | Sample Value.'",
+        "To auto-generate field descriptions, prompt: 'Read all field names and their sample values from data[0]. Use the field name and value to infer what each field means. Generate a fieldDescriptions object where each key is the field name and the value is a plain English description in under 10 words. Examples: storageCode with value 030f734d... → Unique identifier code for this storage box | storageName with value Hugo Winter Duvet → Name label assigned to this storage box | storageDesc with value Winter Duvet → Short description of the box contents. Then use fieldDescriptions as a 4th column titled Description in both the main data table and the Data Structure footer table. If a field has no matching description, show -.'",
+        "Junior devs can use the Data Structure footer to discover field names and types without reading API docs",
+        "Field names + sample values give the AI enough context to infer descriptions automatically — no manual mapping needed"
+      ]
+    },
+    {
+      "title": "🔧 Model guide",
+      "items": [
+        "coder-small — fast, good for simple property changes, text edits, style tweaks (default)",
+        "coder — slower, better for structural changes like adding columns, new filters, layout changes",
+        "thinking-small — good for Advisor when you want smarter analysis of what to change",
+        "thinking — most thorough Advisor analysis, use for complex multi-part instructions"
+      ]
+    }
+  ]
+}

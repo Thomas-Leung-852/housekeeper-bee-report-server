@@ -7,40 +7,88 @@ import { transformSync } from '@babel/core';
 import { loadStyle } from '../utils/loadStyle.js';
 import { createRequire } from 'module';
 import { getFileHash } from '../utils/fileEx.js'
+import injectSourceLineAttr from '../utils/injectSourceLineAttr.js';   // ← added (Debugger: select-to-highlight)
 
 const require = createRequire(import.meta.url);
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const TEMPLATE_DIR = path.join(__dirname, '../templates');
 
+// Inline script injected only in debug mode — lets the user select text in
+// the rendered report and have the DebuggerDialog scroll/highlight the
+// matching source line. Uses postMessage (not direct DOM access) because the
+// iframe and the dialog's parent window may be on different origins
+// (frontend dev server vs. backend API, different ports).
+const DEBUG_SELECTION_SCRIPT = `
+<script>
+(function () {
+  function findLine(node) {
+    while (node && node.nodeType !== 1) node = node.parentElement;
+    while (node) {
+      if (node.getAttribute && node.getAttribute('data-src-line')) {
+        return node.getAttribute('data-src-line');
+      }
+      node = node.parentElement;
+    }
+    return null;
+  }
+  document.addEventListener('mouseup', function () {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed) return;
+    var line = findLine(sel.anchorNode);
+    if (line) {
+      window.parent.postMessage({ source: 'hb-debugger', type: 'select-line', line: parseInt(line, 10) }, '*');
+    }
+  });
+
+  // ── Reverse direction: parent (source panel) asks us to highlight the
+  //    element(s) for a clicked line. Parent → iframe only works via
+  //    postMessage (not direct DOM access) because the two may be on
+  //    different origins, same reason as the mouseup handler above.
+  var lastHighlighted = [];
+  function clearHighlights() {
+    lastHighlighted.forEach(function (el) { el.classList.remove('hb-debugger-highlight'); });
+    lastHighlighted = [];
+  }
+  var hlStyle = document.createElement('style');
+  hlStyle.textContent =
+    '.hb-debugger-highlight { outline: 3px solid #f59e0b !important; ' +
+    'outline-offset: 2px; background-color: rgba(250, 204, 21, 0.25) !important; ' +
+    'transition: outline 0.15s, background-color 0.15s; }';
+  document.head.appendChild(hlStyle);
+
+  window.addEventListener('message', function (event) {
+    if (event.data && event.data.source === 'hb-debugger' && event.data.type === 'highlight-element') {
+      clearHighlights();
+      var els = document.querySelectorAll('[data-src-line="' + event.data.line + '"]');
+      if (els.length === 0) return;
+      els.forEach(function (el) { el.classList.add('hb-debugger-highlight'); });
+      lastHighlighted = Array.prototype.slice.call(els);
+      els[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  });
+})();
+</script>`;
+
 // Load and compile JSX template
-export async function loadTemplate(templateName, cssStyle) {
+// overrideCode: optional string — if provided, skip disk read and compile this
+//               instead (used by debugger draft preview)
+// debugMode: when true, injects data-src-line attributes via Babel plugin
+//            (used only by the Debugger's own render calls)
+//
+// IMPORTANT: jsxCode is compiled EXACTLY as stored on disk (or as overrideCode),
+// with no textual modification beforehand. Earlier versions of this function
+// spliced a `const styles = {...}` block into the JSX text before compiling,
+// which shifted every line number Babel sees by however many lines that JSON
+// block produced (theme-dependent, often 60+ lines) — making data-src-line
+// point at the wrong line (or past the end of the file) whenever debugMode
+// is used. `styles` is now supplied as a runtime parameter in executeTemplate()
+// instead, so Babel's loc.start.line always matches the real file 1:1.
+export async function loadTemplate(templateName, overrideCode = null, debugMode = false) {
   const templatePath = path.join(TEMPLATE_DIR, `${templateName}.jsx`);
-  let jsxCode = await fs.readFile(templatePath, 'utf-8');
+  let jsxCode = overrideCode !== null ? overrideCode : await fs.readFile(templatePath, 'utf-8');
 
   //console.log(`Loading template: ${templateName}`);
-
-  const reportStyles = await loadStyle(cssStyle);
-
-  // Inject styles object into template (place at the top after React require)
-  const stylesInjection = `\nconst styles = ${JSON.stringify(reportStyles, null, 2)};\n`;
-
-  // Find the React require line and inject styles after it
-  if (jsxCode.includes("const React = require('react')")) {
-    jsxCode = jsxCode.replace(
-      /(const React = require\('react'\);)/,
-      `$1${stylesInjection}`
-    );
-  } else if (jsxCode.includes('import React')) {
-    // Handle ES6 import style
-    jsxCode = jsxCode.replace(
-      /(import React[^;]*;)/,
-      `$1${stylesInjection}`
-    );
-  } else {
-    // If no React import found, add both React and styles at the top
-    jsxCode = `const React = require('react');${stylesInjection}\n${jsxCode}`;
-  }
 
   // Transpile JSX to JavaScript using Babel
   const result = transformSync(jsxCode, {
@@ -50,6 +98,7 @@ export async function loadTemplate(templateName, cssStyle) {
         pragmaFrag: 'React.Fragment'
       }]
     ],
+    plugins: debugMode ? [injectSourceLineAttr] : [],   // ← added (Debugger: select-to-highlight)
     filename: `${templateName}.jsx`
   });
 
@@ -57,18 +106,21 @@ export async function loadTemplate(templateName, cssStyle) {
 }
 
 // Execute compiled template in a safe context
-function executeTemplate(compiledCode, data) {
+// stylesObj: the resolved theme object, supplied as a runtime `styles`
+//            parameter (see note above) instead of being spliced into source.
+function executeTemplate(compiledCode, data, stylesObj) {
   const moduleExports = {};
   const module = { exports: moduleExports };
 
   // Create a function that executes the compiled code
-  // Pass require, module, exports, React, and data
+  // Pass require, module, exports, data, and styles
   const executeFunction = new Function(
     'require',
     'module',
     'exports',
     //'React',
     'data',
+    'styles',          // ← added: replaces the old textually-injected `const styles`
     `
     ${compiledCode}
     return module.exports;
@@ -81,7 +133,8 @@ function executeTemplate(compiledCode, data) {
     module,
     moduleExports,
     //React,
-    data
+    data,
+    stylesObj          // ← added
   );
 
   // Handle both default and named exports
@@ -90,14 +143,20 @@ function executeTemplate(compiledCode, data) {
 
 
 // Render report to full HTML
-export async function renderReport(templateName, cssStyle, data) {
+// overrideCode: optional string — draft code from debugger cache (bypasses disk read)
+// debugMode: when true, compiles with data-src-line attributes and injects the
+//            selection-listener script (used only by the Debugger's iframe)
+export async function renderReport(templateName, cssStyle, data, overrideCode = null, debugMode = false) {
   try {
 
-    // Load and compile the template
-    const compiledCode = await loadTemplate(templateName, cssStyle);
+    // Resolve the theme object here (moved out of loadTemplate — see note above)
+    const reportStyles = await loadStyle(cssStyle);
+
+    // Load and compile the template (overrideCode = draft preview, null = read from disk)
+    const compiledCode = await loadTemplate(templateName, overrideCode, debugMode);
 
     // Execute the template to get the React component
-    const Component = executeTemplate(compiledCode, data);
+    const Component = executeTemplate(compiledCode, data, reportStyles);
 
     // Check if Component is valid
     if (!Component) {
@@ -129,15 +188,16 @@ export async function renderReport(templateName, cssStyle, data) {
             padding: 0;
             box-sizing: border-box;
         }
-        body { 
+        body {
             margin: 0;
-            padding: 20px; 
+            padding: 20px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
     </style>
     <script src='/js/housekeeperBee.js' ></script>
+    ${debugMode ? DEBUG_SELECTION_SCRIPT : ''}
 </head>
 <body onload="init();" >
     ${html}
