@@ -585,6 +585,8 @@ The report template specification below (CommonJS format, styles usage, security
 data structure, barcode convention, table sorting/filtering, etc.) is the single source of
 truth for all generation and formatting rules — follow it exactly, same as initial generation.
 
+Only modify the code needed for this fix. Do not touch unrelated files, functions, or formatting.
+
 FORMAT CONTRACT (required for automated post-processing — do not deviate):
 - Your response must start with either the original /* User Prompt: ... */ comment block
   (kept exactly as-is) or directly with: const React = require('react');

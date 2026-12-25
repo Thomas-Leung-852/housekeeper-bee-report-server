@@ -1,4 +1,15 @@
 # RELEASE NOTE
+## Version: v1.7.1
+Release Date: 2026/12/25
+
+### Modified
+- Animated the SVG chart.
+- Added a "Total number of records" summary to each table.
+
+### Bugs Fixed
+- Prevented unintended modifications to code unrelated to the user prompt.
+- Restored the missing retry function in the debugger.
+  
 ## Version: v1.7.0
 Release Date: 2026/12/15
 

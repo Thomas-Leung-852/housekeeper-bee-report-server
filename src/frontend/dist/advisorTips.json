@@ -29,7 +29,8 @@
         "Anchor by id or text, not just line number — line numbers shift after every Build",
         "One change per sentence — the coder applies them in order, keeping each instruction clear",
         "Send all related changes in one message — the Advisor skips anything already in the Suggested Prompt",
-        "If the Advisor repeats a change already listed, ignore it and edit the Suggested Prompt manually"
+        "If the Advisor repeats a change already listed, ignore it and edit the Suggested Prompt manually",
+        "In the 'Stored Items' column of my report, please list each item on its own separate line starting with a dash (for example: - Sketch Pad x 5), and make sure the column is wide enough so individual item names don't split across two lines."
       ]
     },
     {

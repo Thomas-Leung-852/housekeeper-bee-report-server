@@ -145,6 +145,8 @@ K. JSX requirement
 - Use pure HTML/CSS/SVG for all charts and visual gauges (no external charting libraries)
 - Implement circular/donut gauges using SVG elements
 - Ensure all visualizations render without dependencies
+- SVG Chart - Zero-value state: When value is 0, hide the green endpoint dot/marker completely (do not render a solid dot at 12 o'clock) and keep only the neutral grey track. When value > 0, render the active arc and endpoint marker cleanly.
+- SVG Chart - responsive animated SVG [chart type, e.g., bar/line/pie/gauge] chart using pure CSS @keyframes (stroke-dashoffset for paths/arcs, transform: scale() with transform-box: fill-box for bars, opacity for labels) to animate all data elements from zero to [your data values] over 1s on load with clean axes and zero JavaScript.
 
 L. DOM Access Rules (CRITICAL):
 - Do NOT access DOM methods during render. Use event handlers for any DOM interactions.
@@ -186,9 +188,16 @@ O. Forbidden Patterns - NEVER USE:
 - ❌ File operations (fs.unlink, fs.writeFile, etc.)
 - ❌ ES6 import/export syntax
 
-P. Each table has a label that displays the total number of rows. 
+P. Each table has a label that displays the total number of rows, preceded by a <br> tag to place it on a new line.  
    The id of the label MUST use the prefix "tableRrdCnt_" with the table id as the suffix. 
    e.g. for id="sortableTable_1" → label id="tableRrdCnt_sortableTable_1"
             for id="sortableTable_2" → label id="tableRrdCnt_sortableTable_2"
    add '<div class="page-break-after"></div>' after the 'Total number of rows'
+
+Q. Generate a single HTML <a> tag with no JavaScript, no inline event handlers, and no javascript: or data: URLs, that opens storage box details in a new tab using target="_blank" and rel="noopener noreferrer".
+    Set href using this exact template (keep [!HOUSEKEEPER_BEE_APP_ORIGIN] verbatim as a placeholder; do not guess, modify, or replace it with a domain):
+    example: <a href={`[!HOUSEKEEPER_BEE_APP_ORIGIN]/storages/search/storage/storagecode/{STORAGE_BOX_CODE}`} >
+    Replace {STORAGE_BOX_CODE} with the URL-encoded, HTML-escaped storageCode value. 
+
+
 

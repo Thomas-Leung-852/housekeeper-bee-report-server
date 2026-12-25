@@ -172,6 +172,7 @@ export async function renderReport(templateName, cssStyle, data, overrideCode = 
     // create barcode. set backend api url https://ip:3801
     if (html.length > 0) {
       html = html.replaceAll('[!MY_API_SRV]', `${process.env.API_URL}`).replaceAll('[!my_api_srv]', `${process.env.API_URL}`);
+      html = html.replaceAll('[!HOUSEKEEPER_BEE_APP_ORIGIN]', `${process.env.HOUSEKEEPER_BEE_API_URL}`).replaceAll('[!housekeeper_bee_origin]', `${process.env.HOUSEKEEPER_BEE_API_URL}`);
     }
 
     // Wrap in a complete HTML document

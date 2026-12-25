@@ -75,8 +75,110 @@ function updateAllTableSummaries() {
     document.querySelectorAll('table[id^="sort"]').forEach(tb => appendTableSummary(tb));
 }
 
-//
+// New:: Begin
+function parseSummableNumber(rawText) {
+    const text = rawText.trim();
+    if (!text) return null;
+
+    // Treat leading-zero codes like "0002" as IDs/text, not numbers
+    // (keeps "0", "0.5", "-0.5", "0.00" as valid numbers)
+    if (/^[+-]?0\d+$/.test(text)) return null;
+
+    // Optional: strip currency symbols / thousand commas if your tables have them
+    const normalized = text.replace(/[,$€£¥₹\s]/g, '');
+
+    // Reject phone/SKU-like strings that only partially parse
+    if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(normalized)) return null;
+
+    const value = Number(normalized);
+    return Number.isFinite(value) ? value : null;
+}
+
 function appendTableSummary(tb) {
+    const skipHeaders = ['seq', 'no', '#', 'barcode', 'code', 'id', 'sku', 'ref'];
+    const allHeaders = Array.from(tb.querySelectorAll('thead th'));
+
+    // Aggressive cleanup — remove ALL tfoot and any stray summary rows
+    tb.querySelectorAll('tfoot').forEach(el => el.remove());
+    tb.querySelectorAll('tr.summary-row').forEach(el => el.remove());
+
+    // Only count visible tbody rows
+    const visibleRows = Array.from(tb.querySelectorAll('tbody tr'))
+        .filter(row => row.style.display !== 'none');
+
+    if (!visibleRows.length) return;
+
+    const summaryValues = [];
+
+    allHeaders.forEach((th, columnIndex) => {
+        const headerLabel = th.textContent.trim().toLowerCase();
+
+        if (
+            columnIndex === 0 ||
+            !headerLabel ||
+            skipHeaders.includes(headerLabel) ||
+            th.dataset.noSum === 'true'
+        ) {
+            summaryValues.push(null);
+            return;
+        }
+
+        const parsedCells = visibleRows
+            .map(row => row.cells[columnIndex]?.textContent ?? '')
+            .map(text => ({ text: text.trim(), num: parseSummableNumber(text) }))
+            .filter(item => item.text !== '');
+
+        if (!parsedCells.length) {
+            summaryValues.push(null);
+            return;
+        }
+
+        // Require every non-empty visible cell to be a summable number
+        // (avoids summing ID columns that happen to contain a numeric value)
+        const allSummable = parsedCells.every(item => item.num !== null);
+        if (!allSummable) {
+            summaryValues.push(null);
+            return;
+        }
+
+        const total = parsedCells.reduce((sum, item) => sum + item.num, 0);
+        summaryValues.push(total);
+    });
+
+    const hasNumericColumn = summaryValues.some(v => v !== null);
+    if (!hasNumericColumn) return;
+
+    // Build tfoot AFTER tbody
+    const tfoot = document.createElement('tfoot');
+    const tr = document.createElement('tr');
+    tr.classList.add('summary-row');
+
+    summaryValues.forEach((value, index) => {
+        const td = document.createElement('td');
+        if (index === 0) {
+            td.textContent = 'Total';
+            td.style.fontWeight = 'bold';
+            td.style.textAlign = 'left';
+            td.style.padding = '20px';
+        } else if (value !== null) {
+            td.textContent = value;
+            td.style.fontWeight = 'bold';
+            td.style.textAlign = 'center';
+        } else {
+            td.textContent = '';
+            td.style.textAlign = 'center';
+        }
+        tr.appendChild(td);
+    });
+
+    tfoot.appendChild(tr);
+    tb.appendChild(tfoot);
+}
+
+// New :: End
+
+//
+function appendTableSummary_del(tb) {
     const skipHeaders = ['seq', 'no', '#', 'barcode'];
     const allHeaders = Array.from(tb.querySelectorAll('thead th'));
 
